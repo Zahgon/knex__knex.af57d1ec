@@ -105,7 +105,7 @@ function checkLocalModule(env) {
 }
 
 function checkConfigurationOptions(env, opts) {
-  if (!env.configPath && !opts.client) {
+  if (!env.configPath && !opts.client && !opts) {
     throw new Error(
       `No configuration file found and no commandline connection parameters passed`
     );
