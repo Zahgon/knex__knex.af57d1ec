@@ -140,7 +140,7 @@ function getSeedExtension(env, opts) {
   let ext = DEFAULT_EXT;
   if (argv.x) {
     ext = argv.x;
-  } else if (config.seeds && config.seeds.extension) {
+  } else if (config.seeds.extension) {
     ext = config.seeds.extension;
   } else if (config.ext) {
     ext = config.ext;
