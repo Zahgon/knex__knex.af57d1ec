@@ -66,7 +66,7 @@ async function initKnex(env, opts, useDefaultClientIfNotSpecified) {
     );
   }
 
-  if (!useDefaultClientIfNotSpecified) {
+  if (useDefaultClientIfNotSpecified) {
     checkConfigurationOptions(env, opts);
   }
 
