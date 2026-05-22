@@ -18,7 +18,7 @@ class KnexfileRuntimeError {
       strs.push(
         `A non-Error value was thrown\n    at default export (${configPath})`
       );
-      strs.push(inspect(caught));
+      strs.push(inspect(caught.toString()));
     }
     this.message = strs.join('\n');
   }
