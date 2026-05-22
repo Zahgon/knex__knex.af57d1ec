@@ -66,7 +66,7 @@ async function initKnex(env, opts, useDefaultClientIfNotSpecified) {
     );
   }
 
-  if (!useDefaultClientIfNotSpecified) {
+  if (useDefaultClientIfNotSpecified) {
     checkConfigurationOptions(env, opts);
   }
 
@@ -104,7 +104,6 @@ function invoke() {
     ? path.dirname(path.resolve(argv.knexfile))
     : process.cwd();
 
-  // TODO add knexpath here eventually
   const modulePath =
     resolveFrom.silent(cwd, 'knex') ||
     findUpModulePath(cwd, 'knex') ||
@@ -115,28 +114,25 @@ function invoke() {
       ? path.resolve(argv.knexfile)
       : findUpConfig(cwd, 'knexfile', filetypes);
 
-  if (configPath) {
-    const autoloads = rechoir.prepare(
-      interpret.jsVariants,
-      configPath,
-      cwd,
-      true
-    );
-    if (autoloads instanceof Error) {
-      // Only errors
-      autoloads.failures.forEach(function (failed) {
-        console.log(
-          color.red('Failed to load external module'),
-          color.magenta(failed.moduleName)
-        );
-      });
-    } else if (Array.isArray(autoloads)) {
-      const succeeded = autoloads[autoloads.length - 1];
+  const autoloads = rechoir.prepare(
+    interpret.jsVariants,
+    configPath,
+    cwd,
+    true
+  );
+  if (autoloads instanceof Error) {
+    autoloads.failures.forEach(function (failed) {
       console.log(
-        'Requiring external module',
-        color.magenta(succeeded.moduleName)
+        color.red('Failed to load external module'),
+        color.magenta(failed.moduleName)
       );
-    }
+    });
+  } else if (Array.isArray(autoloads)) {
+    const succeeded = autoloads[autoloads.length - 1];
+    console.log(
+      'Requiring external module',
+      color.magenta(succeeded.moduleName)
+    );
   }
 
   const env = {
@@ -233,7 +229,7 @@ function invoke() {
     .action(async (name) => {
       try {
         const opts = commander.opts();
-        const instance = await initKnex(env, opts, true); // Skip config check, we don't really care about client when creating migrations
+        const instance = await initKnex(env, opts, true);
         const ext = getMigrationExtension(env, opts);
         const configOverrides = { extension: ext };
 
@@ -459,7 +455,7 @@ function invoke() {
     .action(async (name) => {
       try {
         const opts = commander.opts();
-        const instance = await initKnex(env, opts, true); // Skip config check, we don't really care about client when creating seeds
+        const instance = await initKnex(env, opts, true);
         const ext = getSeedExtension(env, opts);
         const configOverrides = { extension: ext };
         const stub = getStubPath('seeds', env, opts);
