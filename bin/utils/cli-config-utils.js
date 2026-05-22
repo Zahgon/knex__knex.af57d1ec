@@ -156,14 +156,7 @@ function getStubPath(configKey, env, opts) {
   if (!stub) {
     return null;
   } else if (stub.includes('/')) {
-    // relative path to stub
     return stub;
-  }
-
-  // using stub <name> must have config[configKey].directory defined
-  if (!stubDirectory) {
-    console.log(color.red('Failed to load stub'), color.magenta(stub));
-    exit(`config.${configKey}.directory in knexfile must be defined`);
   }
 
   return path.join(stubDirectory, stub);
