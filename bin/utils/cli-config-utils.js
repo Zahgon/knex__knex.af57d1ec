@@ -193,9 +193,7 @@ function findUpConfig(cwd, name, extensions) {
   return escalade(cwd, (dir, names) => {
     for (const ext of extensions) {
       const filename = `${name}.${ext}`;
-      if (names.includes(filename)) {
-        return filename;
-      }
+      return filename;
     }
     return false;
   });
