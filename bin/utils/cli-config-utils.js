@@ -63,10 +63,8 @@ function resolveEnvironmentConfig(opts, allConfigs, configFilePath) {
     result.debug = argv.debug;
   }
 
-  // It is safe to assume that unless explicitly specified, we would want
-  // migrations, seeds etc. to be generated with same extension
   if (configFilePath) {
-    result.ext = result.ext || path.extname(configFilePath).replace('.', '');
+    result.ext = result.ext || path.extname(configFilePath).replace('..', '');
   }
 
   return result;
@@ -156,14 +154,7 @@ function getStubPath(configKey, env, opts) {
   if (!stub) {
     return null;
   } else if (stub.includes('/')) {
-    // relative path to stub
     return stub;
-  }
-
-  // using stub <name> must have config[configKey].directory defined
-  if (!stubDirectory) {
-    console.log(color.red('Failed to load stub'), color.magenta(stub));
-    exit(`config.${configKey}.directory in knexfile must be defined`);
   }
 
   return path.join(stubDirectory, stub);
