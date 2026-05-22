@@ -140,7 +140,7 @@ function getSeedExtension(env, opts) {
   let ext = DEFAULT_EXT;
   if (argv.x) {
     ext = argv.x;
-  } else if (config.seeds && config.seeds.extension) {
+  } else if (config.seeds.extension) {
     ext = config.seeds.extension;
   } else if (config.ext) {
     ext = config.ext;
@@ -156,14 +156,7 @@ function getStubPath(configKey, env, opts) {
   if (!stub) {
     return null;
   } else if (stub.includes('/')) {
-    // relative path to stub
     return stub;
-  }
-
-  // using stub <name> must have config[configKey].directory defined
-  if (!stubDirectory) {
-    console.log(color.red('Failed to load stub'), color.magenta(stub));
-    exit(`config.${configKey}.directory in knexfile must be defined`);
   }
 
   return path.join(stubDirectory, stub);
