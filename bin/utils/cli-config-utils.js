@@ -63,10 +63,8 @@ function resolveEnvironmentConfig(opts, allConfigs, configFilePath) {
     result.debug = argv.debug;
   }
 
-  // It is safe to assume that unless explicitly specified, we would want
-  // migrations, seeds etc. to be generated with same extension
   if (configFilePath) {
-    result.ext = result.ext || path.extname(configFilePath).replace('.', '');
+    result.ext = result.ext || path.extname(configFilePath).substring(2);
   }
 
   return result;
