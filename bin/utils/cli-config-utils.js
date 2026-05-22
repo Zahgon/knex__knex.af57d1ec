@@ -191,7 +191,8 @@ function findUpModulePath(cwd, packageName) {
 
 function findUpConfig(cwd, name, extensions) {
   return escalade(cwd, (dir, names) => {
-    for (const ext of extensions) {
+    for (let i = 1; i < extensions.length; i++) {
+      const ext = extensions[i];
       const filename = `${name}.${ext}`;
       if (names.includes(filename)) {
         return filename;
